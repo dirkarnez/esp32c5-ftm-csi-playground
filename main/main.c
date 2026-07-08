@@ -778,20 +778,22 @@ void app_main(void)
 
     repl_config.prompt = "ftm>";
 
-#if defined(CONFIG_ESP_CONSOLE_UART_DEFAULT) || defined(CONFIG_ESP_CONSOLE_UART_CUSTOM)
-    esp_console_dev_uart_config_t uart_config = ESP_CONSOLE_DEV_UART_CONFIG_DEFAULT();
-    ESP_ERROR_CHECK(esp_console_new_repl_uart(&uart_config, &repl_config, &repl));
 
-#elif defined(CONFIG_ESP_CONSOLE_USB_CDC)
-    esp_console_dev_usb_cdc_config_t hw_config = ESP_CONSOLE_DEV_CDC_CONFIG_DEFAULT();
-    ESP_ERROR_CHECK(esp_console_new_repl_usb_cdc(&hw_config, &repl_config, &repl));
+// #if defined(CONFIG_ESP_CONSOLE_UART_DEFAULT) || defined(CONFIG_ESP_CONSOLE_UART_CUSTOM)
+//     esp_console_dev_uart_config_t uart_config = ESP_CONSOLE_DEV_UART_CONFIG_DEFAULT();
+//     ESP_ERROR_CHECK(esp_console_new_repl_uart(&uart_config, &repl_config, &repl));
 
-#elif defined(CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG)
+// #elif defined(CONFIG_ESP_CONSOLE_USB_CDC)
+//     esp_console_dev_usb_cdc_config_t hw_config = ESP_CONSOLE_DEV_CDC_CONFIG_DEFAULT();
+//     ESP_ERROR_CHECK(esp_console_new_repl_usb_cdc(&hw_config, &repl_config, &repl));
+
+// #elif defined(CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG)
     esp_console_dev_usb_serial_jtag_config_t hw_config = ESP_CONSOLE_DEV_USB_SERIAL_JTAG_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_console_new_repl_usb_serial_jtag(&hw_config, &repl_config, &repl));
-#else
-#error Unsupported console type
-#endif
+// #else
+// #error Unsupported console type
+// #endif
+
 
     /* Register commands */
     register_system();
@@ -804,6 +806,48 @@ void app_main(void)
     printf(" |     with tag '[FTM Responder]' for supported AP's            |\n");
     printf(" |  2. Optionally connect to the AP with 'sta <SSID> <password>'|\n");
     printf(" |  3. Initiate FTM with 'ftm -I -s <SSID>'                     |\n");
+    printf(" |______________________________________________________________|\n");
+#if CONFIG_SOC_WIFI_SUPPORT_5G
+    printf(" |          CONFIG_SOC_WIFI_SUPPORT_5G: true                    |\n");
+#else
+    printf(" |          CONFIG_SOC_WIFI_SUPPORT_5G: false                   |\n");
+#endif
+
+#if CONFIG_ESP_WIFI_FTM_ENABLE
+    printf(" |          CONFIG_ESP_WIFI_FTM_ENABLE: true                    |\n");
+#else
+    printf(" |          CONFIG_ESP_WIFI_FTM_ENABLE: false                   |\n");
+#endif
+
+#if CONFIG_ESP_WIFI_CSI_ENABLED
+    printf(" |          CONFIG_ESP_WIFI_CSI_ENABLED: true                    |\n");
+#else
+    printf(" |          CONFIG_ESP_WIFI_CSI_ENABLED: false                   |\n");
+#endif
+
+#if CONFIG_ESP_WIFI_SOFTAP_SUPPORT
+    printf(" |          CONFIG_ESP_WIFI_SOFTAP_SUPPORT: true                    |\n");
+#else
+    printf(" |          CONFIG_ESP_WIFI_SOFTAP_SUPPORT: false                   |\n");
+#endif
+
+#if CONFIG_ESP_FTM_REPORT_LOG_ENABLE
+    printf(" |          CONFIG_ESP_FTM_REPORT_LOG_ENABLE: true                    |\n");
+#else
+    printf(" |          CONFIG_ESP_FTM_REPORT_LOG_ENABLE: false                   |\n");
+#endif
+
+#if CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT
+    printf(" |          CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT: true                    |\n");
+#else
+    printf(" |          CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT: false                   |\n");
+#endif
+
+#if CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT
+    printf(" |          CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT: true                    |\n");
+#else
+    printf(" |          CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT: false                   |\n");
+#endif
     printf(" |______________________________________________________________|\n");
     printf(" |                  Steps to test FTM Responder                 |\n");
     printf(" |                                                              |\n");
